@@ -42,17 +42,13 @@ OPTION 2 - Google Drive link
   and paste the link in the button below.
 -->
 
-### ▶️ Option 1: Direct video (paste the GitHub upload link on the line below)
 
-https://github.com/user-attachments/assets/PASTE-YOUR-VIDEO-ID-HERE
 
-### 🔗 Option 2: Google Drive link
-
-[![Watch the demo](https://img.shields.io/badge/▶_Watch_Demo_Video-Google_Drive-EA4335?style=for-the-badge&logo=googledrive&logoColor=white)](PASTE_YOUR_GOOGLE_DRIVE_LINK_HERE)
+[![Watch the demo]([https://img.shields.io/badge/▶_Watch_Demo_Video-Google_Drive-EA4335?style=for-the-badge&logo=googledrive&logoColor=white)](PASTE_YOUR_GOOGLE_DRIVE_LINK_HERE](https://drive.google.com/file/d/1kQ1cyC3ktORJTbqNfC9kghyeqrQo0ZvM/view?usp=sharing))
 
 ---
 
-## 📖 What is IncidentIQ? (in simple words)
+## 📖 What is IncidentIQ? 
 
 Imagine a company where systems sometimes break: a website goes down, a database stops answering, an app crashes. Every time this happens, the team writes an **incident report** that says what broke, why, and how it was fixed.
 
@@ -328,7 +324,7 @@ Then restart with `docker compose up -d`. Never upload `.env` to GitHub.
 
 ## 🔮 Future Ideas
 
-- 📥 Upload incidents from CSV or Excel files
+
 - 📈 Charts for MTTR and severity trends
 - 🔔 Alerts when a new incident looks like an old one
 - 🧠 Larger local models for better answers (for example `qwen2.5:3b`)
@@ -338,7 +334,7 @@ Then restart with `docker compose up -d`. Never upload `.env` to GitHub.
 
 ## 🛠️ My Contributions
 
-This project started from the open-source [ai-incident-analyzer](https://github.com/rd4r3/ai-incident-analyzer). Here is what **K Vijaya Sri Vyshnavi Devi** added and changed:
+Here is what **K Vijaya Sri Vyshnavi Devi** added and changed:
 
 | ✅ Change | Why it matters |
 |---|---|
@@ -378,12 +374,4 @@ The full MIT license text must be kept with the project. Add a file named `LICEN
 
 <div align="center">
 
-**⭐ If you like IncidentIQ, give it a star on GitHub! ⭐**
-
-Adapted with ❤️ by **K Vijaya Sri Vyshnavi Devi**  
-Original project by [rd4r3](https://github.com/rd4r3/ai-incident-analyzer)
-
-</div>
-
-> ⚠️ **Note:** IncidentIQ is a demonstration system. Always review AI-generated recommendations with a domain expert before using them in production.
 
