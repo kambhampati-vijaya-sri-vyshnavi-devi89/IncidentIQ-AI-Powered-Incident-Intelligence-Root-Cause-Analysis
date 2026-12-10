@@ -26,26 +26,10 @@
 
 > 👇 **Watch IncidentIQ in action.**
 
-<!--
-HOW TO ADD YOUR VIDEO (pick ONE option, then delete the others):
-
-OPTION 1 - Direct video (best, plays inside GitHub)
-  1. On GitHub, open this README and click the pencil icon (Edit).
-  2. Drag and drop your .mp4 file into the editor.
-  3. GitHub uploads it and pastes a link like:
-     https://github.com/user-attachments/assets/xxxxxxxx
-  4. Keep that link on its own line, commit, and the video plays on the page.
-  (Videos must be under 100 MB.)
-
-OPTION 2 - Google Drive link
-  Upload the video to Drive, set sharing to "Anyone with the link",
-  and paste the link in the button below.
--->
 
 
 
-[![Watch the demo]([https://img.shields.io/badge/▶_Watch_Demo_Video-Google_Drive-EA4335?style=for-the-badge&logo=googledrive&logoColor=white)](PASTE_YOUR_GOOGLE_DRIVE_LINK_HERE](https://drive.google.com/file/d/1kQ1cyC3ktORJTbqNfC9kghyeqrQo0ZvM/view?usp=sharing))
-
+[![Watch the demo](https://img.shields.io/badge/Watch_Demo_Video-Google_Drive-EA4335?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1kQ1cyC3ktORJTbqNfC9kghyeqrQo0ZvM/view?usp=sharing)
 ---
 
 ## 📖 What is IncidentIQ? 
