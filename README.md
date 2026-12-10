@@ -1,374 +1,356 @@
-# AI Incident Analyzer
+<div align="center">
 
-An AI-powered RAG pipeline for intelligent banking incident management. Automates root cause analysis, pattern detection, and solution generation using LangChain, Ollama, and ChromaDB.
+# 🚨 IncidentIQ
+### AI-Powered Incident Intelligence & Root Cause Analysis
 
-![Python](https://img.shields.io/badge/Python-3.9%2B-blue)
-![FastAPI](https://img.shields.io/badge/FastAPI-0.104%2B-green)
-![Docker](https://img.shields.io/badge/Docker-Ready-blue)
-![License](https://img.shields.io/badge/License-MIT-green)
+*Turn old incident tickets into instant answers. Ask a question, get the likely root cause and a fix.*
 
-## ✨ Features
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+![LangChain](https://img.shields.io/badge/LangChain-RAG-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white)
+![Ollama](https://img.shields.io/badge/Ollama-Local_LLM-000000?style=for-the-badge&logo=ollama&logoColor=white)
+![ChromaDB](https://img.shields.io/badge/ChromaDB-Vector_DB-FF6F00?style=for-the-badge)
+![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)
 
-- 🔍 **AI-Powered Analysis**: Automated root cause identification using Ollama LLM
-- 📊 **Smart Pattern Detection**: Identify recurring issues and trends across incidents
-- 🎯 **Auto-Categorization**: Intelligent incident classification and tagging
-- 💡 **Solution Generation**: AI-recommended resolutions based on historical data
-- 📈 **Advanced Analytics**: MTTR tracking, severity analysis, frequency reports
-- 🌐 **Web Dashboard**: Streamlit interface for real-time monitoring
-- 🐳 **Containerized**: Full Docker support for easy deployment
+**👩‍💻 Built and set up by [K Vijaya Sri Vyshnavi Devi](https://github.com/YOUR_USERNAME)**
 
-## 🛠️ Tech Stack
-
-- **Backend**: FastAPI, Python 3.9+
-- **AI/ML**: LangChain, Ollama (Llama2), Sentence Transformers
-- **Vector Database**: ChromaDB for semantic search
-- **Frontend**: Streamlit web application
-- **Deployment**: Docker & Docker Compose
-
-## 🚀 Quick Start
-
-### Prerequisites
-
-- Docker and Docker Compose
-- 8GB+ RAM (for Ollama LLM)
-- Git
-
-### Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/your-username/ai-incident-analyzer.git
-cd ai-incident-analyzer
-
-# Create data directory with proper permissions
-mkdir -p chroma_data
-chmod -R 777 chroma_data
-
-# Start all services
-docker-compose up -d --build
-
-# Wait for services to initialize (2-3 minutes)
-sleep 120
-
-# Check service status
-docker-compose ps
-```
-
-### Access Services
-
-- **🌐 Web Dashboard**: http://localhost:8501
-- **🔌 API Server**: http://localhost:8000
-- **📚 API Documentation**: http://localhost:8000/docs
-- **🤖 Ollama API**: http://localhost:11434
-
-## 📖 Usage Examples
-
-### Example 1: Adding Incidents
-
-**Via API:**
-```bash
-# Add a new incident
-curl -X POST "http://localhost:8000/api/incidents" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "incident_id": "INC-2024-00123",
-    "timestamp": "2024-01-15T10:30:00",
-    "category": "Database",
-    "severity": "High",
-    "description": "Database connection pool exhausted causing application timeouts. Error: ORA-12520: TNS:listener could not find available handler",
-    "root_cause": "Connection pool configuration too low for peak load",
-    "resolution": "Increased connection pool size from 50 to 200 connections",
-    "affected_components": ["Oracle Database", "Application Servers"],
-    "impact": "Customers unable to process transactions for 45 minutes"
-  }'
-```
-
-**Via Web UI:**
-1. Open http://localhost:8501
-2. Navigate to "Add Incidents" tab
-3. Fill in incident details
-4. Click "Add Incident"
-
-### Example 2: Root Cause Analysis
-
-**Analyze an incident:**
-```bash
-curl -X POST "http://localhost:8000/api/analyze/root-cause" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "query": "Database connection issues during peak hours",
-    "k": 5
-  }'
-```
-
-**Example Response:**
-```json
-{
-  "success": true,
-  "result": "## Root Cause Analysis\n\n1. **Primary Root Cause**: Database connection pool configuration insufficient for peak load periods\n\n2. **Contributing Factors**: \n   - Unexpected traffic spike during business hours\n   - Lack of automatic scaling configuration\n   - Inadequate monitoring alerts\n\n3. **Evidence**: \n   - Similar incidents occurred during previous peak periods\n   - Error logs show ORA-12520 connection pool exhaustion\n   - Monitoring shows CPU and memory within limits\n\n4. **Recommended Solutions**:\n   - Implement dynamic connection pool scaling\n   - Add peak load monitoring and alerts\n   - Conduct load testing for peak scenarios\n\n5. **Preventive Measures**:\n   - Regular capacity planning reviews\n   - Automated scaling policies\n   - Enhanced monitoring with predictive analytics",
-  "metadata": {
-    "similar_incidents_used": 3,
-    "analysis_time": "2.4s"
-  }
-}
-```
-
-### Example 3: Pattern Analysis
-
-**Find patterns across incidents:**
-```bash
-curl -X POST "http://localhost:8000/api/analyze/patterns" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "query": "Network outages in east region datacenter",
-    "k": 10
-  }'
-```
-
-**Example Response:**
-```json
-{
-  "success": true,
-  "result": "## Pattern Analysis\n\n**Common Themes**:\n- Network outages occur primarily between 2-4 AM during maintenance windows\n- East region datacenter shows 3x more incidents than other regions\n- 80% of incidents involve router configuration changes\n\n**Frequency Analysis**:\n- Monthly average: 4-6 network incidents\n- Peak occurrence: Q4 2024 (12 incidents)\n- 65% reduction after implementing new change control process\n\n**Seasonal Trends**:\n- Increased incidents during holiday seasons\n- Fewer incidents during summer months\n\n**Recommendations**:\n1. Implement enhanced change validation for network configurations\n2. Schedule critical changes during low-traffic periods\n3. Add redundant network paths in east region",
-  "metadata": {
-    "time_period_analyzed": "6 months",
-    "total_incidents_processed": 47
-  }
-}
-```
-
-### Example 4: Real-time Incident Processing
-
-**Add and analyze immediately:**
-```bash
-# Add multiple incidents in batch
-curl -X POST "http://localhost:8000/api/incidents/batch" \
-  -H "Content-Type: application/json" \
-  -d '[
-    {
-      "incident_id": "INC-2024-00124",
-      "timestamp": "2024-01-16T14:22:00",
-      "category": "Application",
-      "severity": "Medium",
-      "description": "User authentication service slow response times affecting login functionality"
-    },
-    {
-      "incident_id": "INC-2024-00125", 
-      "timestamp": "2024-01-16T15:30:00",
-      "category": "Network",
-      "severity": "High",
-      "description": "VPN connectivity issues for remote employees in European region"
-    }
-  ]'
-
-# Immediately analyze patterns
-curl -X POST "http://localhost:8000/api/analyze/patterns" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "query": "Recent authentication and network issues",
-    "k": 8
-  }'
-```
-
-### Example 5: Advanced Search
-
-**Find similar historical incidents:**
-```bash
-curl -X GET "http://localhost:8000/api/search?query=database%20connection%20timeout&k=5"
-```
-
-**Example Response:**
-```json
-{
-  "success": true,
-  "results": [
-    {
-      "incident_id": "INC-2024-00123",
-      "similarity_score": 0.92,
-      "content": "Database connection pool exhausted causing application timeouts...",
-      "metadata": {
-        "category": "Database",
-        "severity": "High",
-        "timestamp": "2024-01-15T10:30:00"
-      }
-    },
-    {
-      "incident_id": "INC-2023-04567", 
-      "similarity_score": 0.87,
-      "content": "Database latency issues during peak trading hours...",
-      "metadata": {
-        "category": "Database",
-        "severity": "Medium", 
-        "timestamp": "2023-12-05T09:15:00"
-      }
-    }
-  ],
-  "count": 5
-}
-```
-
-## 🏗️ Project Structure
-
-```
-ai-incident-analyzer/
-├── backend/
-│   ├── Dockerfile          # Backend-specific Dockerfile
-│   ├── app/
-│   │   ├── main.py         # FastAPI application
-│   │   └── __init__.py
-│   └── requirements.txt    # Backend dependencies
-│
-├── frontend/
-│   ├── Dockerfile          # Frontend-specific Dockerfile  
-│   ├── app/
-│   │   └── frontend.py     # Streamlit application
-│   │   └── __init__.py           
-│   └── requirements.txt    # Frontend dependencies
-│
-├── docker-compose.yml      # Orchestrates both services
-└── README.md
-```
-
-## ⚙️ Configuration
-
-### Environment Variables
-
-```env
-# Backend Configuration
-OLLAMA_HOST=ollama
-OLLAMA_PORT=11434
-CHROMA_DB_PATH=/app/chroma_data
-LOG_LEVEL=INFO
-
-# Frontend Configuration  
-API_BASE_URL=http://backend:8000
-STREAMLIT_SERVER_PORT=8501
-
-# Ollama Configuration
-OLLAMA_MODEL=qwen2:1.5b-instruct-q4_K_M
-```
-
-### API Endpoints
-
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/api/incidents` | POST | Add new incident |
-| `/api/incidents/batch` | POST | Add multiple incidents |
-| `/api/analyze/root-cause` | POST | Root cause analysis |
-| `/api/analyze/patterns` | POST | Pattern analysis |
-| `/api/search` | GET | Search similar incidents |
-| `/api/health` | GET | Health check |
-| `/api/debug/network` | GET | Network diagnostics |
-
-## 🐛 Troubleshooting
-
-### Common Issues
-
-1. **Ollama connection refused**:
-   ```bash
-   # Check if Ollama is running
-   docker-compose logs ollama
-   
-   # Pull the model manually
-   docker-compose exec ollama ollama pull llama2
-   ```
-
-2. **ChromaDB permission errors**:
-   ```bash
-   # Fix directory permissions
-   sudo chmod -R 777 chroma_data
-   
-   # Rebuild containers
-   docker-compose down
-   docker-compose up -d --build
-   ```
-
-3. **Port conflicts**:
-   ```bash
-   # Check running services
-   netstat -tuln | grep -E '(8000|8501|11434)'
-   
-   # Stop conflicting services or change ports in docker-compose.yml
-   ```
-
-### Debug Endpoints
-
-```bash
-# Check Ollama connectivity
-curl http://localhost:8000/api/health/ollama
-
-# Test network connectivity
-curl http://localhost:8000/api/debug/network
-
-# Check container status
-curl http://localhost:8000/api/debug/containers
-```
-
-## 📊 Example Outputs
-
-### Root Cause Analysis Output
-```
-## Root Cause Analysis
-
-Primary Root Cause: Database connection pool configuration issues
-- Connection pool size insufficient for peak loads
-- No automatic scaling implemented
-
-Evidence: 
-- ORA-12520 errors in logs during peak hours
-- Similar incidents in past 3 months
-- CPU/Memory usage normal during incidents
-
-Recommended Solutions:
-1. Increase connection pool size from 50 to 200
-2. Implement dynamic pool scaling
-3. Add connection pool monitoring
-
-Preventive Measures:
-- Regular capacity planning reviews
-- Load testing before peak seasons
-- Automated alerting for pool usage >80%
-```
-
-### Pattern Analysis Output
-```
-## Pattern Analysis Summary
-
-Frequency Patterns:
-- 75% of database incidents occur during business hours
-- Peak incidents: Monday mornings (34% of total)
-- 60% reduction after configuration changes
-
-Common Themes:
-- Connection pool exhaustion (45% of database incidents)
-- Index fragmentation issues (25%)
-- Deadlock situations (20%)
-
-Recommendations:
-1. Implement proactive connection pool monitoring
-2. Schedule maintenance during low-traffic periods
-3. Add automated index maintenance
-```
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/new-analysis-type`
-3. Commit changes: `git commit -am 'Add new analysis feature'`
-4. Push to branch: `git push origin feature/new-analysis-type`
-5. Submit a pull request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙋‍♂️ Support
-
-For support and questions:
-- Open an issue on GitHub
-- Check the [API documentation](http://localhost:8000/docs)
-- Review troubleshooting section above
+</div>
 
 ---
 
-**Note**: This is a demonstration system for incident analysis. Always validate AI-generated recommendations with domain experts before implementation in production environments.
+## 🎬 Demo Video
+
+> 👇 **Watch IncidentIQ in action.**
+
+<!--
+HOW TO ADD YOUR VIDEO (pick ONE option, then delete the others):
+
+OPTION 1 - Direct video (best, plays inside GitHub)
+  1. On GitHub, open this README and click the pencil icon (Edit).
+  2. Drag and drop your .mp4 file into the editor.
+  3. GitHub uploads it and pastes a link like:
+     https://github.com/user-attachments/assets/xxxxxxxx
+  4. Keep that link on its own line, commit, and the video plays on the page.
+  (Videos must be under 100 MB.)
+
+OPTION 2 - Google Drive link
+  Upload the video to Drive, set sharing to "Anyone with the link",
+  and paste the link in the button below.
+-->
+
+### ▶️ Option 1: Direct video (paste the GitHub upload link on the line below)
+
+https://github.com/user-attachments/assets/PASTE-YOUR-VIDEO-ID-HERE
+
+### 🔗 Option 2: Google Drive link
+
+[![Watch the demo](https://img.shields.io/badge/▶_Watch_Demo_Video-Google_Drive-EA4335?style=for-the-badge&logo=googledrive&logoColor=white)](PASTE_YOUR_GOOGLE_DRIVE_LINK_HERE)
+
+---
+
+## 📖 What is IncidentIQ? (in simple words)
+
+Imagine a company where systems sometimes break: a website goes down, a database stops answering, an app crashes. Every time this happens, the team writes an **incident report** that says what broke, why, and how it was fixed.
+
+After a year, there are **thousands** of these reports. When a new problem appears, nobody has time to read them all.
+
+**IncidentIQ is like a smart assistant that has read every old report.**
+
+You describe a new problem in plain English, for example:
+
+> *"The API is returning 500 errors and the logs say too many connections."*
+
+IncidentIQ then:
+
+1. 🔎 **Finds** the most similar old incidents.
+2. 🧠 **Reads** them using an AI model.
+3. 💡 **Tells you** the likely root cause, how it was fixed before, and how to prevent it next time.
+
+Everything runs **on your own computer**. Your data never has to leave your machine.
+
+---
+
+## ✨ Features
+
+| | Feature | What it does |
+|---|---|---|
+| 🧠 | **Root Cause Analysis** | Explains why an incident probably happened, with evidence from past incidents |
+| 📊 | **Pattern Detection** | Finds repeating problems, common themes, and trends |
+| 🔍 | **Similar Incident Search** | Finds old incidents that mean the same thing, even when the words are different |
+| 💡 | **Solution Suggestions** | Recommends fixes and preventive steps based on history |
+| 🌐 | **Web Dashboard** | Easy Streamlit page where you type a question and read the answer |
+| 🔌 | **REST API** | FastAPI backend with automatic docs at `/docs` |
+| 🔒 | **Private by default** | Runs a local AI model with Ollama, no cloud needed |
+| ☁️ | **Optional cloud AI** | Add a Mistral API key and it uses Mistral instead |
+| 🐳 | **Docker ready** | One command starts everything |
+
+---
+
+## 🧩 How It Works
+
+IncidentIQ uses a technique called **RAG** (Retrieval-Augmented Generation). That is a fancy name for a simple idea: *look things up first, then answer.*
+
+```mermaid
+flowchart LR
+    A[👤 You type a problem] --> B[🌐 Streamlit Dashboard]
+    B --> C[⚙️ FastAPI Backend]
+    C --> D[🔢 Embedding model<br/>gte-small]
+    D --> E[(🗄️ ChromaDB<br/>past incidents)]
+    E -->|most similar incidents| C
+    C --> F[🤖 LLM<br/>Ollama qwen2 or Mistral]
+    F --> G[📝 Root cause + fix + prevention]
+    G --> B
+```
+
+**In 5 easy steps:**
+
+1. **Store**: Old incidents are turned into numbers (called *embeddings*) that capture their meaning, then saved in **ChromaDB**.
+2. **Ask**: You describe a new problem.
+3. **Search**: Your question is also turned into numbers, and ChromaDB finds the closest matches.
+4. **Think**: Those matches plus your question are sent to the AI model (LLM).
+5. **Answer**: The AI writes a clear root cause analysis or pattern report.
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology | Why |
+|---|---|---|
+| 🎨 Frontend | **Streamlit** | Quick, simple dashboard in pure Python |
+| ⚙️ Backend | **FastAPI** + Uvicorn | Fast API with free interactive docs |
+| 🔗 AI Framework | **LangChain** | Connects the search and the AI model |
+| 🤖 Local LLM | **Ollama** (`qwen2:1.5b-instruct-q4_K_M`) | Small model that runs on a normal laptop CPU |
+| ☁️ Cloud LLM (optional) | **Mistral API** | Higher quality answers when a key is set |
+| 🔢 Embeddings | **thenlper/gte-small** (Hugging Face) | Turns text into searchable meaning |
+| 🗄️ Vector DB | **ChromaDB** | Stores and searches incidents by meaning |
+| 🐳 Deployment | **Docker + Docker Compose** | Same setup on every machine |
+
+---
+
+## 📁 Project Structure
+
+```
+IncidentIQ/
+├── 📂 backend/
+│   ├── dockerfile            # Backend image (Python 3.11, curl, sqlite3)
+│   ├── requirements.txt      # Backend libraries
+│   └── app/
+│       ├── main.py           # FastAPI app and routes
+│       ├── pipeline.py       # RAG pipeline: embeddings, Chroma, LLM, prompts
+│       └── mistral_chat.py   # Mistral API wrapper
+│
+├── 📂 frontend/
+│   ├── dockerfile            # Frontend image
+│   ├── requirements.txt      # Frontend libraries
+│   └── app/
+│       └── frontend.py       # Streamlit dashboard
+│
+├── 📂 chroma_data/           # Your saved incidents (created by you, not uploaded)
+├── 🐳 docker-compose.yml     # Starts backend + frontend together
+└── 📘 README.md
+```
+
+---
+
+## 💻 Run It on Your Computer (Windows)
+
+### ✅ What you need first
+
+| Tool | Check it works |
+|---|---|
+| **Git** | `git --version` |
+| **Docker Desktop** (running) | `docker --version` and `docker compose version` |
+| **Ollama** | `ollama --version` |
+| **Free disk space** | About **10 GB** |
+| **RAM** | **8 GB or more** (16 GB is comfortable) |
+
+> 💡 Open **Docker Desktop** and wait for **"Engine running"** before using any `docker` command.
+
+### 🚀 Step 1: Download the project
+
+```bash
+cd %USERPROFILE%\Documents
+git clone https://github.com/YOUR_USERNAME/IncidentIQ.git
+cd IncidentIQ
+mkdir chroma_data
+```
+
+### 🤖 Step 2: Get the AI model
+
+```bash
+ollama pull qwen2:1.5b-instruct-q4_K_M
+ollama list
+curl http://localhost:11434
+```
+
+The last command should print **`Ollama is running`**.
+
+### 🏗️ Step 3: Build the Docker images (first time only)
+
+```bash
+docker compose build
+```
+
+⏳ This takes about **8 to 10 minutes** because it downloads PyTorch and other big libraries.
+
+### ▶️ Step 4: Start the app
+
+```bash
+docker compose up -d
+docker compose ps
+```
+
+Wait **1 to 2 minutes** until the backend shows **`healthy`**.
+
+### 🌐 Step 5: Open it
+
+| What | Link |
+|---|---|
+| 🎨 **Dashboard** | http://localhost:8501 |
+| 📚 **API docs** | http://localhost:8000/docs |
+| ❤️ **Health check** | http://localhost:8000/health |
+
+### ⏹️ Stop the app
+
+```bash
+docker compose down
+```
+
+### 🔁 Every time you come back
+
+You do **not** need to build again. Start Docker Desktop and Ollama, then:
+
+```bash
+cd %USERPROFILE%\Documents\IncidentIQ
+docker compose up -d
+```
+
+> Only run `docker compose build` again if you change a Dockerfile or `requirements.txt`.
+
+---
+
+## 🧪 Try It: Sample Incidents
+
+Paste one of these into the dashboard under **Root Cause Analysis**:
+
+**🗄️ Database**
+```
+Production API returned 500 errors for 20 minutes. Logs show "too many connections" from PostgreSQL. A new batch job was deployed just before the errors started.
+```
+
+**🧠 Memory**
+```
+The checkout service pods keep restarting with OOMKilled status every few hours. Memory usage climbs steadily until the pod is killed. Started after the last release.
+```
+
+**🌍 Network / DNS**
+```
+Users in the EU region could not log in for 15 minutes. Auth service logs show "dial tcp: lookup db.internal: no such host". Other regions were not affected.
+```
+
+**💾 Disk**
+```
+Server stopped writing logs and the application crashed with "No space left on device". Disk usage on /var was at 100%. Log rotation was not configured.
+```
+
+> ⏱️ The AI runs on your CPU, so an answer can take **30 to 120 seconds**. Please wait before assuming it is stuck.
+>
+> 📥 The dashboard shows demo data until you add incidents. Add some from the API docs page (`/docs`) so "similar incidents" has history to learn from.
+
+---
+
+## 🔌 API Endpoints
+
+Open **http://localhost:8000/docs** to try every route in your browser.
+
+| Endpoint | Method | Description |
+|---|---|---|
+| `/api/incidents` | POST | Add a new incident |
+| `/api/incidents/batch` | POST | Add many incidents at once |
+| `/api/analyze/root-cause` | POST | Root cause analysis |
+| `/api/analyze/patterns` | POST | Pattern analysis |
+| `/api/search` | GET | Search for similar incidents |
+| `/health` and `/api/health` | GET | Health check |
+
+**Example: add an incident**
+
+```bash
+curl -X POST "http://localhost:8000/api/incidents" ^
+  -H "Content-Type: application/json" ^
+  -d "{\"incident_id\":\"INC-001\",\"category\":\"Database\",\"severity\":\"High\",\"description\":\"Connection pool exhausted causing API timeouts\",\"root_cause\":\"Pool size too low for peak load\",\"resolution\":\"Increased pool size from 50 to 200\"}"
+```
+
+> 📝 The exact fields can change as the code changes. The `/docs` page always shows the current format.
+
+---
+
+## ⚙️ Configuration
+
+Settings live in `docker-compose.yml` under the backend service:
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `OLLAMA_BASE_URL` | `http://host.docker.internal:11434` | Where the container finds Ollama on your PC |
+| `LLM_MODEL` | `qwen2:1.5b-instruct-q4_K_M` | Which local model to use |
+| `CHROMA_DB_PATH` | `/app/chroma_data` | Where incidents are stored |
+| `MISTRAL_API_KEY` | *(empty)* | If set, Mistral is used instead of Ollama |
+| `LOG_LEVEL` | `DEBUG` | How much detail the logs show |
+
+### ☁️ Want better answers with Mistral?
+
+Create a file named `.env` next to `docker-compose.yml`:
+
+```
+MISTRAL_API_KEY=your_key_here
+```
+
+Then restart with `docker compose up -d`. Never upload `.env` to GitHub.
+
+---
+
+## 🩺 Troubleshooting
+
+| 😟 Problem | ✅ Fix |
+|---|---|
+| `docker ps` shows a pipe error | Docker Desktop is not running. Start it and wait for "Engine running" |
+| Backend cannot reach Ollama | Set the Windows variable `OLLAMA_HOST=0.0.0.0`, quit Ollama from the tray, and start it again |
+| Hugging Face SSL error at startup | Run `docker compose restart backend`. If it keeps failing, try another network or a phone hotspot for the first download |
+| `MISTRAL_API_KEY is not set` warning | Safe to ignore. The local model is used |
+| Out of disk space | `docker builder prune -f` and `docker image prune -f` |
+| Answer takes very long | Normal on CPU. A smaller prompt or fewer "similar incidents" is faster |
+| Need more detail | `docker compose logs backend --tail 50` |
+
+---
+
+## 🔮 Future Ideas
+
+- 📥 Upload incidents from CSV or Excel files
+- 📈 Charts for MTTR and severity trends
+- 🔔 Alerts when a new incident looks like an old one
+- 🧠 Larger local models for better answers (for example `qwen2.5:3b`)
+- 🔐 Login and roles for teams
+
+---
+
+## 🙏 Credits
+
+- 👩‍💻 **Author and maintainer:** **K Vijaya Sri Vyshnavi Devi**
+- 🌱 Based on the open-source project [ai-incident-analyzer](https://github.com/rd4r3/ai-incident-analyzer) by **rd4r3**, adapted and documented for local Windows use as **IncidentIQ**.
+- Built with FastAPI, Streamlit, LangChain, Ollama, ChromaDB, and Hugging Face.
+
+---
+
+## 📄 License
+
+Released under the **MIT License**. If the repository does not include a `LICENSE` file yet, add one before publishing.
+
+---
+
+<div align="center">
+
+**⭐ If you like IncidentIQ, give it a star on GitHub! ⭐**
+
+Made with ❤️ by **K Vijaya Sri Vyshnavi Devi**
+

@@ -11,7 +11,7 @@ torch --extra-index-url https://download.pytorch.org/whl/cpu
 FROM python:3.11-slim
 WORKDIR /app
 
-RUN apt-get update && apt-get install -y sqlite3 \
+RUN apt-get update && apt-get install -y sqlite3 curl \
     && rm -rf /var/lib/apt/lists/*
 
 # Copy only installed packages and app code

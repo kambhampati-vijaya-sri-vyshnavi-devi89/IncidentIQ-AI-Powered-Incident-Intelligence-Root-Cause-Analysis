@@ -17,7 +17,7 @@ services:
       - MISTRAL_API_KEY=${MISTRAL_API_KEY}
       - LOG_LEVEL=DEBUG
     volumes:
-      - ${PWD}/chroma_data:/app/chroma_data
+      - ./chroma_data:/app/chroma_data
     networks:
       - ai-network
     healthcheck:

@@ -18,7 +18,7 @@ from chromadb.config import Settings
 # Constants
 DEFAULT_CHROMA_DB_PATH = "/app/chroma_data"
 DEFAULT_OLLAMA_BASE_URL = "http://host.docker.internal:11434"
-DEFAULT_LLM_MODEL = "mistral:7b-instruct-v0.3-q4_K_M"
+DEFAULT_LLM_MODEL = "qwen2:1.5b-instruct-q4_K_M"
 DEFAULT_MISTRAL_MODEL = "open-mistral-7b"
 SIMILARITY_THRESHOLD = 0.5
 CHUNK_SIZE = 1000
@@ -119,23 +119,33 @@ class IncidentAnalyzer:
             client_settings=client_settings
         )
 
+    
     def _initialize_llm(self):
-        """Initialize language model with fallback"""
-        try:
-            return ChatMistral(
-                api_key=MISTRAL_API_KEY,
-                model=MISTRAL_MODEL,
-                temperature=TEMPERATURE
-            )
-        except Exception as e:
-            logger.warning(f"Failed to initialize ChatMistral: {e}")
-            return Ollama(
-                model=LLM_MODEL,
-                temperature=TEMPERATURE,
-                base_url=OLLAMA_BASE_URL,
-                timeout=1000,
-                verbose=True
-            )
+        """Initialize Mistral if API key exists, otherwise use Ollama."""
+
+        if MISTRAL_API_KEY:
+            try:
+                logger.info("Mistral API key found. Initializing Mistral.")
+                return ChatMistral(
+                    api_key=MISTRAL_API_KEY,
+                    model=MISTRAL_MODEL,
+                    temperature=TEMPERATURE
+                )
+            except Exception as e:
+                logger.warning(
+                    f"Failed to initialize Mistral: {e}. Falling back to Ollama."
+                )
+
+        logger.info(f"Initializing Ollama with model: {LLM_MODEL}")
+
+        return Ollama(
+            model=LLM_MODEL,
+            temperature=TEMPERATURE,
+            base_url=OLLAMA_BASE_URL,
+            timeout=1000,
+            verbose=True
+        )
+
 
     def _initialize_prompts(self) -> Dict[str, ChatPromptTemplate]:
         """Initialize prompt templates"""
