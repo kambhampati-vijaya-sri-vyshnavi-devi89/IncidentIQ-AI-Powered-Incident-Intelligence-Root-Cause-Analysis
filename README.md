@@ -14,7 +14,9 @@
 ![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)
 
-**👩‍💻 Built and set up by [K Vijaya Sri Vyshnavi Devi](https://github.com/YOUR_USERNAME)**
+**👩‍💻 Adapted and documented by [K Vijaya Sri Vyshnavi Devi](https://github.com/YOUR_USERNAME)**
+
+*Based on the open-source project [ai-incident-analyzer](https://github.com/rd4r3/ai-incident-analyzer) by rd4r3 (MIT License)*
 
 </div>
 
@@ -334,17 +336,43 @@ Then restart with `docker compose up -d`. Never upload `.env` to GitHub.
 
 ---
 
+## 🛠️ My Contributions
+
+This project started from the open-source [ai-incident-analyzer](https://github.com/rd4r3/ai-incident-analyzer). Here is what **K Vijaya Sri Vyshnavi Devi** added and changed:
+
+| ✅ Change | Why it matters |
+|---|---|
+| 🪟 Set up and tested the full project on **Windows** with Docker Desktop | Original steps were written for Linux and Mac |
+| 🤖 Configured a small local model, **`qwen2:1.5b-instruct-q4_K_M`**, with Ollama | Runs on a normal laptop CPU with no paid API |
+| 🩺 Added **`curl`** to the backend Docker image | The Docker health check needs it, and the frontend waits for the backend to be healthy |
+| 📂 Fixed the **ChromaDB volume path** in `docker-compose.yml` for Windows | `${PWD}` does not work in Windows `cmd` |
+| 🧹 Removed an unused volume block with Linux-only bind options | Avoids errors on Windows |
+| 🧪 Wrote **sample test incidents** and a full test guide | Makes it easy to try the app on day one |
+| 📘 Rewrote the **README** in simple words, with a flow diagram and a demo video section | Anyone can understand and run the project |
+| 🎬 Recorded a **demo video** of the working app | Shows the project end to end |
+
+---
+
 ## 🙏 Credits
 
-- 👩‍💻 **Author and maintainer:** **K Vijaya Sri Vyshnavi Devi**
-- 🌱 Based on the open-source project [ai-incident-analyzer](https://github.com/rd4r3/ai-incident-analyzer) by **rd4r3**, adapted and documented for local Windows use as **IncidentIQ**.
-- Built with FastAPI, Streamlit, LangChain, Ollama, ChromaDB, and Hugging Face.
+- 🌱 **Original project:** [ai-incident-analyzer](https://github.com/rd4r3/ai-incident-analyzer) by **rd4r3**. Thank you for sharing it as open source.
+- 👩‍💻 **Adapted, tested, and documented as IncidentIQ by:** **K Vijaya Sri Vyshnavi Devi**
+- 🧰 Built with FastAPI, Streamlit, LangChain, Ollama, ChromaDB, and Hugging Face.
 
 ---
 
 ## 📄 License
 
-Released under the **MIT License**. If the repository does not include a `LICENSE` file yet, add one before publishing.
+This project is released under the **MIT License**.
+
+```
+MIT License
+
+Copyright (c) rd4r3 (original project)
+Copyright (c) 2026 K Vijaya Sri Vyshnavi Devi (modifications and documentation)
+```
+
+The full MIT license text must be kept with the project. Add a file named `LICENSE` in the repository root containing the standard text from https://choosealicense.com/licenses/mit/ with the two copyright lines above. If the original repository already has a `LICENSE` file, keep it and add your own copyright line under the original one.
 
 ---
 
@@ -352,5 +380,10 @@ Released under the **MIT License**. If the repository does not include a `LICENS
 
 **⭐ If you like IncidentIQ, give it a star on GitHub! ⭐**
 
-Made with ❤️ by **K Vijaya Sri Vyshnavi Devi**
+Adapted with ❤️ by **K Vijaya Sri Vyshnavi Devi**  
+Original project by [rd4r3](https://github.com/rd4r3/ai-incident-analyzer)
+
+</div>
+
+> ⚠️ **Note:** IncidentIQ is a demonstration system. Always review AI-generated recommendations with a domain expert before using them in production.
 
